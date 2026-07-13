@@ -1,0 +1,138 @@
+
+
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *)); 
+/*Apply any dark: utility whenever an ancestor has the class .dark. */
+
+@theme {
+  --color-rose: #cf7f8a;
+  --color-rose-dark: #b8636f;
+  --color-rose-light: #e3a8b4;
+  --color-rose-contrast: #5a282d;
+  --color-blush: #deb5c7;
+  --color-misty: #eddce2;
+  --color-powder: #c5d1e7;
+  --color-powder-dark: #a7b8dc;
+  --color-cream: #f4e4d5;
+  --color-sand: #d0ac88;
+  --color-sand-dark: #bd9269;
+  --color-danger: #e2836f;
+  --color-danger-dark: #cb6650;
+
+  --color-success-bg: #d1fae5;
+  --color-success-text: #047857;
+  --color-warning-bg: #fef3c7;
+  --color-warning-text: #b45309;
+  --color-danger-bg: #fee2e2;
+  --color-danger-text: #dc2626;
+  --color-info-bg: rgba(197, 209, 231, 0.5);
+  --color-info-text: #1e40af;
+
+ 
+  --color-page: #fdf9f6;
+  --color-surface: #ffffff;
+  --color-muted: rgba(237, 220, 226, 0.35);
+  --color-border: #eddce2;
+  --color-text: #1f2937;
+  --color-text-secondary: #6b7280;
+  --color-text-muted: #9ca3af;
+
+  /* Shape + elevation */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 0.875rem;
+  --radius-2xl: 1.25rem;
+  --shadow-soft: 0 2px 10px rgba(207, 127, 138, 0.1);
+  --shadow-lg: 0 12px 32px rgba(31, 41, 55, 0.16);
+
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+html.dark {
+  --color-page: #14161a;
+  --color-surface: #1e2128;
+  --color-muted: rgba(255, 255, 255, 0.05);
+  --color-border: #2d3038;
+  --color-text: #f3f4f6;
+  --color-text-secondary: #b3b7c0;
+  --color-text-muted: #7d818a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--color-page);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+button {
+  font-family: inherit;
+}
+
+input,
+textarea,
+select {
+  font-family: inherit;
+  color: inherit;
+}
+
+code,
+pre {
+  font-family: 'SFMono-Regular', Menlo, Consolas, monospace;
+}
+
+a {
+  color: inherit;
+}
+
+/* Scrollbar styling to match the theme */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background-color: var(--color-blush);
+  border-radius: 9999px;
+}
+
+/* Respect reduced-motion preferences for the page/modal transitions and
+   micro-interactions added in Day 6 (framer-motion respects this via
+   useReducedMotion(), this covers the plain-CSS transitions too). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
